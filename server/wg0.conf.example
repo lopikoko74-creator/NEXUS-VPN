@@ -1,0 +1,11 @@
+# TEMPLATE ONLY. Replace placeholders locally.
+# Never commit a real private key or client configuration.
+[Interface]
+Address = 10.77.0.1/24
+ListenPort = 51820
+PrivateKey = <SERVER_PRIVATE_KEY>
+
+# Add one [Peer] section per device.
+# [Peer]
+# PublicKey = <CLIENT_PUBLIC_KEY>
+# AllowedIPs = 10.77.0.2/32
