@@ -1,0 +1,30 @@
+name: NEXUS VPN CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required project documents
+        run: |
+          test -s README.md
+          test -s docs/ARCHITECTURE.md
+          test -s docs/THREAT-MODEL.md
+          test -s docs/ROADMAP.md
+          bash -n server/bootstrap-ubuntu.sh
+      - name: Ensure no obvious private key material is committed
+        run: |
+          if grep -R -n -E 'BEGIN (OPENSSH|RSA|EC) PRIVATE KEY|PrivateKey[[:space:]]*=[[:space:]]*[A-Za-z0-9+/]{30,}' . \
+            --exclude-dir=.git --exclude='*.md' --exclude='*.example'; then
+            echo "Potential secret material detected."
+            exit 1
+          fi
