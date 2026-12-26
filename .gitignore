@@ -1,0 +1,23 @@
+# Secrets and runtime configs
+*.conf
+!*.conf.example
+*.key
+*.private
+*.p12
+*.pfx
+.env
+.env.*
+secrets/
+private/
+*.log
+
+# Build output
+bin/
+obj/
+build/
+dist/
+.gradle/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
